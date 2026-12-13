@@ -1,0 +1,26 @@
+name: Sync data from rebirtin.com
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 1'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the data files
+        run: |
+          set -e
+          B=https://www.rebirtin.com
+          for f in rebirtin-peptide-library.csv rebirtin-studies.csv rebirtin-references.csv; do curl -fsSL "$B/$f" -o "$f"; done
+          for f in rebirtin-references.bib rebirtin-references.ris rebirtin-peptide-structures.sdf rebirtin-pubchem-substances.sdf; do curl -fsSL "$B/download/$f" -o "$f"; done
+      - name: Commit if changed
+        run: |
+          git config user.name 'rebirtin-sync'
+          git config user.email 'q@rebirtin.com'
+          git add -A
+          git diff --cached --quiet || git commit -m 'Sync data files from www.rebirtin.com'
+          git push
+
