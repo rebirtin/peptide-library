@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "REBIRTIN Peptide Library: sequences, computed structures and properties, and published evidence for 128 peptides"
+version: "3.71"
+date-released: 2026-12-13
+doi: 10.5281/zenodo.25151680
+license: CC-BY-4.0
+url: "https://www.rebirtin.com/research"
+repository-code: "https://github.com/rebirtin/peptide-library"
+keywords:
+  - peptides
+  - cosmetic ingredients
+  - cheminformatics
+  - evidence synthesis
+authors:
+  - family-names: Qi
+    given-names: Quan
+    orcid: "https://orcid.org/0009-0002-8254-5823"
+    affiliation: "Guangdong Yaozhuang Medical Skincare Research Institute"
+preferred-citation:
+  type: article
+  title: "The REBIRTIN Peptide Library: an open, versioned dataset of structures, computed properties and curated published evidence for 128 cosmetic and research peptides"
+  doi: 10.5281/zenodo.25153935
+  year: 2026
+  publisher:
+    name: Zenodo
+  authors:
+    - family-names: Qi
+      given-names: Quan
+      orcid: "https://orcid.org/0009-0002-8254-5823"
